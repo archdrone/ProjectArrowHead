@@ -4,7 +4,7 @@ Nov 16, 2026 · @Jason
 
 ## Goal
 
-The prototype is a pitch-ready build: a small settlement with trainers and crafting, plus a wilderness area for combat, running on a single-process Go server with a few connected players. It proves the ideas in the [game design document](https://claude.ai/artifact/S5ZMPi9YTwmh6y6mPFNrzz) that set ArrowHead apart, built solo, with audio outsourced.
+The prototype is a pitch-ready build: a small settlement with trainers and crafting, plus a wilderness area for combat, running on a single-process Go server with a few connected players. It proves the ideas in the [game design document](game-design-document.md) that set ArrowHead apart, built solo, with audio outsourced.
 
 The prototype is done when all of these work together:
 
@@ -34,7 +34,7 @@ The server is Go and the client is Godot, chosen in the design doc; everything s
 
 The prototype runs the self-hosted shape of the game: one Go process owns the whole map, and the simulation core reaches storage, world layout and shared services only through interfaces.
 
-&#91;embedded content: prototype architecture · client, single-process server, three interfaces\]
+![Prototype architecture: client, single-process server, three interfaces](images/prototype-architecture.png)
 
 The client sends input and renders the state the server sends back; game rules live in `sim/` and its content files, so the official scaling layer can replace the three interfaces later without touching game code.
 

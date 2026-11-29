@@ -70,7 +70,7 @@ Open questions:
 | --- | --- | --- | --- |
 | Kingdom 1 (name TBD) | Medieval / Arthurian | A rebellion is brewing, and the expansion effort is draining the royal treasury | TBD |
 | Kingdom 2 (name TBD) | Victorian, more modern; ruled by a council of nobles, no single monarch | Infighting on the council sends conflicting orders to the colony | TBD |
-| Kingdom 3 (name TBD) | Viking-like; violence and conquest are the guiding philosophy, held in check by their own code of morals and honor. Founded by Race 5, though today it is open to other races too. Theme: subverts the fantasy idea that nature means peace. To them, nature is beautiful and violent at once, like storms, predators and wildfire, and conquest is as natural as a forest fire | TBD | TBD |
+| Askaverr | Viking-like; violence and conquest are the guiding philosophy, held in check by their own code of morals and honor. Founded by the Vidari, though today it is open to other races too. Theme: subverts the fantasy idea that nature means peace. To them, nature is beautiful and violent at once, like storms, predators and wildfire, and conquest is as natural as a forest fire | TBD | TBD |
 | Merchants (neutral) | Trading faction; open to every race | No city of their own; they operate from the kingdoms' cities | None; safe entry to every allegiance's cities, a choice of starting shore, and discounts at neutral settlements |
 
 Open questions:
@@ -82,7 +82,7 @@ Open questions:
 
 ### Races
 
-There are six playable races, and all six have a player story. Every race except Race 4 has a clear inspiration, and only Humans and the Worm-Borne have names so far. The corrupted natives are twisted versions of the civilized races.
+There are six playable races, and all six have a player story. Every race except Race 4 has a clear inspiration, and Humans, the Tytonar, the Joj'Uk, the Vidari and the Worm-Borne have names so far. The corrupted natives are twisted versions of the civilized races.
 
 Races and allegiances are mixed: each race can join some allegiances but not others, and no allegiance is built around a single race.
 
@@ -91,17 +91,19 @@ Each race has a player story: how a player who chooses it wants their character 
 | Race | Inspiration | Player story |
 | --- | --- | --- |
 | Humans | — | *As a player who wants a familiar, grounded character, I choose a human so I can focus on the world and my choices without the race defining who I am.* Suits newer players, roleplayers who want to see themselves in the world, and anyone who wants a blank slate for any build. |
-| Race 2 (name TBD) | Gnome-like | *As a player who wants to be seen as clever and quick-witted, I choose this race so others notice my sharp mind before my small size, and learn not to underestimate me.* Suits players who like being the smart one in the group, the small-but-mighty fantasy, and playing a curious tinkerer or scholar. |
-| Race 3 (name TBD) | Troll-like: tall and lanky, closer to WoW's trolls than the hulking trolls of LOTR or D&D | *As a player who wants to be seen as tall, wiry and impossible to keep down, I choose this race so I stand out in any crowd: lanky, quick on my feet, and still standing after hits that would drop anyone else.* Suits players who like a striking, unusual silhouette, being known as the survivor, and playing the misunderstood outsider. |
+| Tytonar | Fills the gnome-like role. Short, stocky and bipedal, the result of Fulcrum experiments on owls. Faces inspired by barn owls, and three fingers per hand. Naturally, intensely curious; they build wondrous machines | *As a player who wants to be seen as clever and quick-witted, I choose this race so others notice my sharp mind before my small size, and learn not to underestimate me.* Suits players who like being the smart one in the group, the small-but-mighty fantasy, and playing a curious tinkerer or scholar. |
+| Joj'Uk | A mix of gibbon and WoW-style troll: tall and lanky, with long arms (close to a gibbon's), large black eyes, and a snout with small tusks jutting up from the lower lip. The original natives of several of the kingdoms' island nations; now integrated into society, but they still keep a primal touch | *As a player who wants to be seen as tall, wiry and impossible to keep down, I choose this race so I stand out in any crowd: lanky, quick on my feet, and still standing after hits that would drop anyone else.* Suits players who like a striking, unusual silhouette, being known as the survivor, and playing the misunderstood outsider. |
 | Race 4 (name TBD) | TBD (references: WoW's tauren, stone giants) | *As a player who wants to be the looming presence in any fight, I choose this race so I can rely on raw strength and sheer size. I'm not the fastest or the cleverest, but when I arrive, everyone notices.* Suits players who favor power over speed and wit: heavy weapons and armor, deliberate hard-hitting combat, holding the line, and roleplaying a gentle giant or an intimidating one. |
-| Race 5 (name TBD) | Nymph-like and nature-based: tall and elegant, with branch-like horns and large eyes. Ritual tattoos in an original style that draws on Celtic knotwork, Nordic runes and tribal designs. Fills the role elves usually play (beauty, grace, allure) without pointy ears. In the lore, this race founded the Viking-like kingdom (Kingdom 3), whose runes come from their tattoos | *As a player who wants to be seen as attractive and charismatic, I choose this race so my character is striking, magnetic and hard to ignore, whether I'm charming a merchant, leading a group or simply walking into a city.* Suits players who love appearance and customization, social and Charisma-driven play (bartering, persuasion, leadership), and roleplay where being admired is part of the fun. |
+| Vidari | Nymph-like and nature-based: tall and elegant, with branch-like horns and large eyes. Ritual tattoos in an original style that draws on Celtic knotwork, Nordic runes and tribal designs. Fills the role elves usually play (beauty, grace, allure) without pointy ears. In the lore, this race founded the Viking-like kingdom of Askaverr, whose runes come from their tattoos | *As a player who wants to be seen as attractive and charismatic, I choose this race so my character is striking, magnetic and hard to ignore, whether I'm charming a merchant, leading a group or simply walking into a city.* Suits players who love appearance and customization, social and Charisma-driven play (bartering, persuasion, leadership), and roleplay where being admired is part of the fun. |
 | Worm-Borne | A colony of carnivorous carrion worms that infests the human lands. The queen burrows into a fresh corpse and eats its innards and brain; on rare occasions she keeps the dead person's memories and skills. Her brood replaces the muscle and sinew, and the colony rises up on the bones. Menacing more than ethereal | *As a player who wants to be seen as unsettling and dangerous, I choose this race so people sense something unnatural about me before they see the threat, and step aside when I pass.* Suits players who like a dark, horrifying look, being feared and never fully understood, and roleplay that leans sinister or tragic, including a character who may carry someone else's memories. |
 
 Open questions:
 
 - Which races can join which allegiances, and what is the in-world reason for each restriction?
-- What are the names of races 2–5, and the inspiration for Race 4?
+- What is Race 4's name and inspiration?
 - How did an elegant, nature-based race come to found a culture of conquest?
+- Tytonar: who ran the Fulcrum experiments on owls, and when?
+- Joj'Uk: which kingdoms' island nations are they native to, and how fully are they accepted in kingdom society?
 - Worm-Borne: does a player character remember the life of the body it rose in, and how rare is that?
 - Worm-Borne: how do the kingdoms treat them, given they infest the human lands, and which allegiances will accept them?
 - Worm-Borne: are they connected to the demigod's corruption, or a separate horror from the old world?
@@ -412,6 +414,6 @@ Ordered by how likely each is to sink the project.
 
 Ideas that don't fit a section yet. Open questions live in their own sections.
 
-- Race 5's ritual tattoos could record a character's life: new markings appear as they train skills or reach milestones.
+- The Vidari's ritual tattoos could record a character's life: new markings appear as they train skills or reach milestones.
 - Cartography could let players chart and sell maps, which suits the merchants.
 - Neutral merchants could become the natural traders, couriers and diplomats between rival kingdoms.
