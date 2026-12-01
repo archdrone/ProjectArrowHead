@@ -22,12 +22,13 @@ The server is Go and the client is Godot, chosen in the design doc; everything s
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Server | Go, one process | Fixed-rate simulation tick (start at 20 Hz); one binary for self-hosting |
-| Client | Godot 4 (Unity as fallback) | GDScript or C# on the client; no game rules that the server does not also check |
-| Network transport | UDP with a reliability layer, or WebSocket/TCP to start | Start simple (TCP or WebSocket) to reach multiplayer fast; move movement and combat to UDP when latency matters |
+| Server | Go, one process | Fixed-rate simulation tick at 30 Hz (33 ms step); snapshots sent to clients at 20–30 Hz. Both rates are configurable and get tuned in M3. One binary for self-hosting |
+| Client | Godot 4, .NET version (C#) | C# carries over from Unity experience and has mature Protobuf support. Chosen over Unity because its MIT license can't change under a new owner, while Unity's ownership is uncertain (buyout talks reported in November 2026) |
+| Network transport | UDP from M1, via ENet | ENet provides reliable and unreliable channels over UDP: movement and combat go unreliable, while chat, inventory and quests go reliable. Godot 4 has ENet built in on the client; the Go server needs ENet bindings (check how well maintained they are). Avoids TCP's stall on a lost packet, which hurts action combat |
 | Message format | Protocol Buffers | One `.proto` set generates Go and client code |
-| Content data | YAML or JSON files | Skills, stats, items, recipes, creatures, quests; read by the server, mirrored to the client; mod-friendly |
+| Content data | JSON files | Skills, stats, items, recipes, creatures, quests; read by the server, mirrored to the client; mod-friendly. A YAML-to-JSON converter may be added later for easier hand-authoring |
 | Storage | SQLite | Characters, inventory, skill progress, world state |
+| Hosting | One machine for the prototype | The server runs on the same box as development and test clients; no orchestration. The server stays container-friendly so official hosting can be chosen later: all configuration through flags or environment variables, a health-check endpoint, clean shutdown that saves state, and no disk use outside the Persistence interface |
 | Tooling | Git, Makefile or Taskfile, GitHub Actions | Build server and client, regenerate protobuf code, run tests |
 
 ## Architecture
@@ -38,6 +39,8 @@ The prototype runs the self-hosted shape of the game: one Go process owns the wh
 
 The client sends input and renders the state the server sends back; game rules live in `sim/` and its content files, so the official scaling layer can replace the three interfaces later without touching game code.
 
+**Thin-client rule:** the client holds no game rules beyond prediction. It renders, takes input, and predicts movement and combat; the server decides everything. This keeps the client replaceable: switching engines later would mean rewriting the presentation, not the game.
+
 ## Repository layout
 
 One repository with four top-level areas, so schemas and content stay the single source of truth for both sides.
@@ -45,7 +48,7 @@ One repository with four top-level areas, so schemas and content stay the single
 ```
 arrowhead/
   proto/            # .proto message definitions (source of truth)
-  content/          # YAML/JSON game data: stats, skills, items, recipes, creatures, quests
+  content/          # JSON game data: stats, skills, items, recipes, creatures, quests
   server/           # Go module
     cmd/arrowhead-server/   # main: wires the single-process implementations
     sim/            # simulation core: tick loop, entities, combat, skills, quests
@@ -67,7 +70,7 @@ Eight milestones take the prototype from an empty repository to a pitch-ready bu
 | # | Milestone | Deliverables | Done when |
 | --- | --- | --- | --- |
 | M0 | Foundations | Repository layout; Go module; Godot project; first `.proto` messages with codegen for both sides; build scripts; CI running tests | One command builds server and client, and CI is green |
-| M1 | Connect and move | Server tick loop; client connects with a stub login; server-authoritative movement; client prediction and reconciliation; other players visible | Three clients move around a greybox level together without rubber-banding on a local network |
+| M1 | Connect and move | Server tick loop at 30 Hz (33 ms step), with configurable tick and snapshot rates; client connects with a stub login; server-authoritative movement; client prediction and reconciliation; other players visible | Three clients move around a greybox level together without rubber-banding on a local network |
 | M2 | World and persistence | Greybox settlement and wilderness; `Partition`, `Persistence` and `Bus` interfaces with single-process implementations; SQLite saves character and position | A player logs out, the server restarts, and they log back in where they left off |
 | M3 | Action combat | Melee attacks and dodge; server-side hit checks with lag compensation; 2–3 corrupted creature types with simple AI and respawns; health; death, ghost run and durability loss | Two players can fight creatures together, die, ghost-run back and revive, with hits that feel fair at 100 ms of added latency |
 | M4 | Stats and skills | Five stats; skill definitions loaded from content files; training raises stats with a per-skill chance to lower one; skills: melee weapons, mining, smithing | Training a skill changes stats as its content file says, and the UI shows the gain and the risk |
@@ -87,8 +90,5 @@ The simulation core is tested headless in Go; the network is tested with bots an
 
 ## Open technical questions
 
-- [ ] Godot or Unity for the client? Decide before M1, since prediction and networking code depend on it.
-- [ ] Transport: start on TCP/WebSocket and move to UDP later, or use UDP from M1?
-- [ ] Tick rate: is 20 Hz enough for action combat, or does combat need 30 Hz or more?
 - [ ] How is a character's "level" measured for group scaling (total stat points, skill tiers)? Not needed until after the prototype.
-- [ ] Content format: YAML (easier to write) or JSON (simpler to parse on both sides)?
+- [ ] Official server hosting, decided at early access with real player numbers: plain virtual machines with a process supervisor, a managed game-server host, or Kubernetes with Agones. Kubernetes suits the stateless services (login, chat, markets) well; long-lived region servers with seamless handoff are a weaker fit, since Agones is built mainly around short-lived match servers.

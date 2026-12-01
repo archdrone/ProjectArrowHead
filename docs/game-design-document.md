@@ -319,7 +319,7 @@ Open questions:
 
 ArrowHead uses a custom dedicated server written in Go, with a game engine used only for the client. The server is light, fully controlled, and easy for customers to host and mod.
 
-- **Client engine:** leaning Godot, with Unity as the alternative.
+- **Client engine:** Godot, .NET version (C#). Its MIT license can't change under a new owner, and C# carries over from Unity experience. The client is thin: it holds no game rules beyond prediction, so it stays replaceable.
 - **Server language:** Go, partly as a chance to learn it, and because a separate language enforces a clean split between client and server code.
 - **Shared definitions:** since no code is shared, network messages, skills, items and quests live in language-neutral schema and data files that both sides read or generate code from. Client-side prediction of movement and combat is written twice, kept small, and checked against the server.
 - **Networking model:** client–server and server-authoritative. Dedicated servers start with smaller populations, built so they can later scale into a sharded MMO backend. The seamless world needs the server to split the map into regions behind the scenes and hand players between them without visible loading.
@@ -328,7 +328,6 @@ ArrowHead uses a custom dedicated server written in Go, with a game engine used 
 
 Open questions:
 
-- Godot or Unity for the client?
 - Persistence: what is saved, where, and how often?
 
 ### Server architecture: simulation vs. scaling
