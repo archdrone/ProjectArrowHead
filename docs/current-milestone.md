@@ -18,6 +18,7 @@ The second point goes slightly beyond the original M0 definition. It proves the 
 | Transport | UDP via ENet; Godot's built-in `ENetConnection` on the client |
 | Messages | Protocol Buffers, generated for Go and C# from one `.proto` set |
 | Content | JSON files, validated in CI |
+| Dependencies | Pure Go wherever possible, so ARM builds stay easy for early access; ENet is the one cgo exception. ARM builds aren't required for the prototype |
 
 ## Tasks
 

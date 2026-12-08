@@ -22,12 +22,12 @@ The server is Go and the client is Godot, chosen in the design doc; everything s
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Server | Go, one process | Fixed-rate simulation tick at 30 Hz (33 ms step); snapshots sent to clients at 20–30 Hz. Both rates are configurable and get tuned in M3. One binary for self-hosting |
+| Server | Go, one process | Fixed-rate simulation tick at 30 Hz (33 ms step); snapshots sent to clients at 20–30 Hz. Both rates are configurable and get tuned in M3. One binary for self-hosting. Prefer pure-Go dependencies so x86-64 and ARM64 builds stay easy for early access; ENet (cgo) is the one exception, reviewed in the M0 networking spike. ARM builds are not required for the prototype |
 | Client | Godot 4, .NET version (C#) | C# carries over from Unity experience and has mature Protobuf support. Chosen over Unity because its MIT license can't change under a new owner, while Unity's ownership is uncertain (buyout talks reported in November 2026) |
 | Network transport | UDP from M1, via ENet | ENet provides reliable and unreliable channels over UDP: movement and combat go unreliable, while chat, inventory and quests go reliable. Godot 4 has ENet built in on the client; the Go server needs ENet bindings (check how well maintained they are). Avoids TCP's stall on a lost packet, which hurts action combat |
 | Message format | Protocol Buffers | One `.proto` set generates Go and client code |
 | Content data | JSON files | Skills, stats, items, recipes, creatures, quests; read by the server, mirrored to the client; mod-friendly. A YAML-to-JSON converter may be added later for easier hand-authoring |
-| Storage | SQLite | Characters, inventory, skill progress, world state |
+| Storage | SQLite | Characters, inventory, skill progress, world state. Use a pure-Go driver (e.g. modernc.org/sqlite) to avoid cgo |
 | Hosting | One machine for the prototype | The server runs on the same box as development and test clients; no orchestration. The server stays container-friendly so official hosting can be chosen later: all configuration through flags or environment variables, a health-check endpoint, clean shutdown that saves state, and no disk use outside the Persistence interface |
 | Tooling | Git, Makefile or Taskfile, GitHub Actions | Build server and client, regenerate protobuf code, run tests |
 
